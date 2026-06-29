@@ -1,0 +1,96 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "contenido"
+    label: "Contenido del sitio"
+    files:
+
+      - name: "hero"
+        label: "Sección Hero (inicio)"
+        file: "data/hero.json"
+        fields:
+          - { label: "Tag superior", name: "tag", widget: "string" }
+          - { label: "Línea 1 del título", name: "titulo1", widget: "string" }
+          - { label: "Línea 2 (en verde, negrita)", name: "titulo2", widget: "string" }
+          - { label: "Línea 3 (en rosa, cursiva)", name: "titulo3", widget: "string" }
+          - { label: "Subtítulo", name: "subtitulo", widget: "text" }
+          - { label: "Texto botón principal", name: "cta1", widget: "string" }
+          - { label: "Texto botón secundario", name: "cta2", widget: "string" }
+
+      - name: "nosotras"
+        label: "Sección Nosotras"
+        file: "data/nosotras.json"
+        fields:
+          - { label: "Título", name: "titulo", widget: "string" }
+          - { label: "Texto introductorio", name: "cuerpo", widget: "text" }
+          - label: "Euge"
+            name: "euge"
+            widget: "object"
+            fields:
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Rol / Título profesional", name: "rol", widget: "string" }
+              - { label: "Descripción", name: "bio", widget: "text" }
+          - label: "Vicky"
+            name: "vicky"
+            widget: "object"
+            fields:
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Rol / Título profesional", name: "rol", widget: "string" }
+              - { label: "Descripción", name: "bio", widget: "text" }
+
+      - name: "planes"
+        label: "Planes y precios"
+        file: "data/planes.json"
+        fields:
+          - label: "Plan Esencial"
+            name: "esencial"
+            widget: "object"
+            fields:
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Descripción corta", name: "desc", widget: "text" }
+              - { label: "Precio (solo número, ej: 400.000)", name: "precio", widget: "string" }
+              - { label: "Incluye (una por línea)", name: "features", widget: "list" }
+          - label: "Plan Equilibrio"
+            name: "equilibrio"
+            widget: "object"
+            fields:
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Descripción corta", name: "desc", widget: "text" }
+              - { label: "Precio (solo número, ej: 700.000)", name: "precio", widget: "string" }
+              - { label: "Incluye (una por línea)", name: "features", widget: "list" }
+          - label: "Plan Completo"
+            name: "completo"
+            widget: "object"
+            fields:
+              - { label: "Nombre", name: "nombre", widget: "string" }
+              - { label: "Descripción corta", name: "desc", widget: "text" }
+              - { label: "Precio (solo número, ej: 1.200.000)", name: "precio", widget: "string" }
+              - { label: "Incluye (una por línea)", name: "features", widget: "list" }
+
+      - name: "faq"
+        label: "Preguntas frecuentes"
+        file: "data/faq.json"
+        fields:
+          - label: "Preguntas"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Pregunta", name: "pregunta", widget: "string" }
+              - { label: "Respuesta", name: "respuesta", widget: "text" }
+
+      - name: "contacto"
+        label: "Contacto y CTA final"
+        file: "data/contacto.json"
+        fields:
+          - { label: "Título CTA final", name: "titulo", widget: "string" }
+          - { label: "Subtítulo CTA final", name: "subtitulo", widget: "text" }
+          - { label: "Texto del botón", name: "cta", widget: "string" }
+          - { label: "Nota bajo el botón", name: "nota", widget: "string" }
+          - { label: "Link de WhatsApp (ej: https://wa.me/5491112345678)", name: "whatsapp", widget: "string" }
+          - { label: "Instagram (ej: @eugyvicky)", name: "instagram", widget: "string" }
+          - { label: "Email de contacto", name: "email", widget: "string" }

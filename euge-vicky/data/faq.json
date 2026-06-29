@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "pregunta": "¿Tienen que comprar los ingredientes ellas?",
+      "respuesta": "Podés comprar vos con la lista que te preparamos, o contratar el servicio adicional de compras por $70.000 + el costo de los alimentos contra factura."
+    },
+    {
+      "pregunta": "¿Puedo cambiar de plan si necesito más o menos frecuencia?",
+      "respuesta": "Sí, totalmente. Podés cambiar de plan mensualmente según tu ritmo y necesidades del momento."
+    },
+    {
+      "pregunta": "¿Qué pasa si tengo intolerancias, alergias o no como algo?",
+      "respuesta": "Todo se releva en la entrevista inicial. El menú se diseña exclusivamente para vos y no incluye nada que no consumas o que te haga mal."
+    },
+    {
+      "pregunta": "¿Cuánto duran las preparaciones?",
+      "respuesta": "Diseñamos el menú para que las preparaciones duren correctamente en heladera y freezer. Cada envase lleva fecha de vencimiento e indicaciones de conservación."
+    },
+    {
+      "pregunta": "¿Trabajan con familias?",
+      "respuesta": "Sí. Podemos incluir una persona adicional por $200.000 extras. La planificación contempla las necesidades de cada integrante."
+    },
+    {
+      "pregunta": "¿En qué zonas trabajan?",
+      "respuesta": "Actualmente trabajamos en Buenos Aires y zona sur del GBA. Consultanos si no estás segura si llegamos a tu zona."
+    }
+  ]
+}

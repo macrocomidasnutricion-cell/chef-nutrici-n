@@ -1,0 +1,14 @@
+{
+  "titulo": "Dos profesionales. Una sola visión.",
+  "cuerpo": "Somos amigas desde hace más de veinte años. Un día nos dimos cuenta de que nuestras profesiones juntas podían ofrecer algo único: una alimentación rica, saludable, organizada y sostenible. No en un consultorio. En tu casa.",
+  "euge": {
+    "nombre": "Euge",
+    "rol": "Gastronómica · Lic. Ciencia y Tecnología de Alimentos",
+    "bio": "Convierte tus objetivos nutricionales en platos que realmente querés comer. La comida sana no tiene por qué ser aburrida."
+  },
+  "vicky": {
+    "nombre": "Vicky",
+    "rol": "Lic. en Nutrición · Antropometrista",
+    "bio": "Diseña tu plan nutricional a medida: objetivos, historia clínica, gustos. Todo evaluado con precisión clínica."
+  }
+}

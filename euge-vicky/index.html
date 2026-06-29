@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Euge & Vicky · Chef + Nutrición a domicilio</title>
+  <meta name="description" content="Chef y nutricionista a domicilio en Buenos Aires. Menú personalizado, cocina en tu casa, heladera organizada. Comé bien sin pensar ni cocinar.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --verde: #377051; --verde-dark: #274f3a; --verde-mid: #4a8a65;
+      --rosa: #d98b82; --rosa-light: #f0d0cc;
+      --amarillo: #e6c757;
+      --menta: #d6f5db; --menta-mid: #b8e8bf;
+      --blanco: #ffffff; --crema: #f7f9f7;
+      --gris: #5a6b5e; --gris-mid: #8fa494; --gris-light: #e8eeea;
+      --ink: #1a2b1e; --font: 'Poppins', sans-serif;
+    }
+    body { background: var(--blanco); color: var(--ink); font-family: var(--font); overflow-x: hidden; line-height: 1.6; }
+
+    nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 2.5rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gris-light); }
+    .nav-logo { font-size: 1.2rem; font-weight: 600; color: var(--verde); }
+    .nav-logo span { color: var(--rosa); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.8rem; color: var(--gris); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--verde); }
+    .nav-cta { font-family: var(--font); font-size: 0.78rem; font-weight: 600; color: var(--blanco); background: var(--verde); border: none; padding: 0.6rem 1.3rem; cursor: pointer; border-radius: 4px; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--verde-dark); }
+
+    .hero { min-height: 88vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 4rem 2.5rem 3rem; gap: 3rem; background: var(--crema); }
+    .hero-tag { display: inline-block; background: var(--menta); color: var(--verde-dark); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.8rem; border-radius: 20px; margin-bottom: 1.5rem; }
+    .hero-title { font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.4rem; letter-spacing: -0.02em; }
+    .hero-title strong { font-weight: 600; color: var(--verde); display: block; }
+    .hero-title em { font-style: italic; color: var(--rosa); }
+    .hero-sub { font-size: 1rem; font-weight: 300; line-height: 1.75; color: var(--gris); max-width: 44ch; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+    .btn-primary { font-family: var(--font); font-size: 0.82rem; font-weight: 600; background: var(--verde); color: var(--blanco); border: none; padding: 0.9rem 2rem; cursor: pointer; border-radius: 4px; transition: background 0.2s; text-decoration: none; display: inline-block; }
+    .btn-primary:hover { background: var(--verde-dark); }
+    .btn-ghost { font-size: 0.82rem; color: var(--gris); cursor: pointer; background: none; border: none; border-bottom: 1px solid var(--gris-mid); padding-bottom: 1px; transition: color 0.2s; }
+    .btn-ghost:hover { color: var(--verde); }
+    .hero-visual { background: var(--verde); border-radius: 16px; height: 420px; display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem; position: relative; overflow: hidden; }
+    .hero-visual-deco { position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.06); }
+    .hero-visual-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(214,245,219,0.55); margin-bottom: 0.5rem; }
+    .hero-visual-text { font-size: 1.3rem; font-weight: 300; color: var(--blanco); line-height: 1.4; }
+    .hero-visual-text strong { font-weight: 600; }
+    .hero-badge { position: absolute; top: 1rem; left: -0.5rem; background: var(--amarillo); border-radius: 8px; padding: 0.5rem 0.9rem; }
+    .hero-badge p { font-size: 0.65rem; font-weight: 700; color: var(--ink); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .stats-bar { background: var(--ink); display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat-item { padding: 2rem; border-right: 1px solid rgba(255,255,255,0.06); text-align: center; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 2.5rem; font-weight: 600; color: var(--menta); display: block; letter-spacing: -0.02em; }
+    .stat-label { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 0.3rem; display: block; }
+
+    .section { padding: 6rem 2.5rem; }
+    .section.bg-crema { background: var(--crema); }
+    .section.bg-ink { background: var(--ink); }
+    .section.bg-menta { background: var(--menta); }
+    .section.bg-verde { background: var(--verde); }
+    .section.bg-rosa { background: var(--rosa-light); }
+    .inner { max-width: 960px; margin: 0 auto; }
+    .inner-lg { max-width: 1060px; margin: 0 auto; }
+    .inner-sm { max-width: 700px; margin: 0 auto; }
+
+    .eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rosa); margin-bottom: 1rem; display: block; }
+    .eyebrow-light { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--menta-mid); margin-bottom: 1rem; display: block; }
+    .eyebrow-verde { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--verde); margin-bottom: 1rem; display: block; }
+    .section-title { font-size: clamp(1.9rem, 3vw, 3rem); font-weight: 300; line-height: 1.15; color: var(--ink); margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .section-title strong { font-weight: 600; }
+    .section-title em { font-style: italic; color: var(--rosa); }
+    .section-title.light { color: var(--blanco); }
+    .section-title.light strong { color: var(--menta); }
+
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gris-light); margin-top: 3rem; }
+    .problem-cell { background: var(--blanco); padding: 2rem; }
+    .p-tag { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde); margin-bottom: 0.8rem; display: block; }
+    .problem-cell p { font-size: 0.9rem; line-height: 1.7; color: var(--gris); font-weight: 300; }
+
+    .day-grid { display: grid; grid-template-columns: 1fr 48px 1fr; margin-top: 3.5rem; }
+    .day-header { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.7rem 1.2rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); color: rgba(255,255,255,0.35); }
+    .day-header.after { background: rgba(55,112,81,0.15); border-color: rgba(55,112,81,0.3); color: var(--menta-mid); }
+    .day-item { padding: 1.1rem 1.2rem; border: 1px solid rgba(255,255,255,0.05); border-top: none; display: flex; gap: 0.7rem; align-items: flex-start; }
+    .day-item.after-item { border-color: rgba(55,112,81,0.12); }
+    .d-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.15); flex-shrink: 0; margin-top: 5px; }
+    .d-dot.g { background: var(--verde); }
+    .day-item p { font-size: 0.85rem; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,0.45); }
+    .after-item p { color: rgba(255,255,255,0.85); }
+    .day-mid { display: flex; align-items: center; justify-content: center; }
+    .arrow-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(55,112,81,0.4); display: flex; align-items: center; justify-content: center; }
+    .arrow-btn svg { width: 14px; height: 14px; stroke: var(--verde); fill: none; stroke-width: 2; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.8rem; }
+    .team-card { background: var(--blanco); border-radius: 10px; padding: 1.4rem; border: 1px solid var(--gris-light); }
+    .t-name { font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
+    .t-rol { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde); margin-bottom: 0.7rem; display: block; }
+    .t-bio { font-size: 0.8rem; font-weight: 300; line-height: 1.65; color: var(--gris); }
+    .about-visual { display: grid; grid-template-rows: 280px 160px; gap: 0.8rem; }
+    .av-card { border-radius: 12px; overflow: hidden; position: relative; display: flex; align-items: flex-end; padding: 1.2rem; }
+    .av-bg1 { background: #2d5c42; }
+    .av-bg2 { background: #c4826e; }
+    .av-label { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+    .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+    .step { background: var(--crema); border-radius: 12px; padding: 2rem; position: relative; border: 1px solid var(--gris-light); }
+    .step-num { font-size: 3.5rem; font-weight: 700; color: var(--gris-light); line-height: 1; margin-bottom: 1rem; letter-spacing: -0.04em; }
+    .step-badge { position: absolute; top: 1.4rem; right: 1.4rem; background: var(--amarillo); color: var(--ink); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 20px; }
+    .step-title { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.6rem; }
+    .step-body { font-size: 0.82rem; font-weight: 300; line-height: 1.65; color: var(--gris); }
+
+    .diff-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5px; background: var(--menta-mid); margin-top: 3rem; }
+    .diff-item { background: var(--menta); padding: 1.8rem; }
+    .diff-line { width: 20px; height: 2px; background: var(--verde); margin-bottom: 0.9rem; border-radius: 2px; }
+    .diff-item h4 { font-size: 0.88rem; font-weight: 600; color: var(--verde-dark); margin-bottom: 0.4rem; }
+    .diff-item p { font-size: 0.8rem; font-weight: 300; line-height: 1.65; color: var(--gris); }
+
+    .plans-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.07); margin-top: 2.5rem; }
+    .plan { background: #1e2e22; padding: 2.2rem 1.8rem; }
+    .plan.featured { background: var(--verde-dark); }
+    .plan-badge { display: inline-block; background: var(--amarillo); color: var(--ink); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 20px; margin-bottom: 1rem; }
+    .plan-name { font-size: 1.5rem; font-weight: 700; color: var(--blanco); margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+    .plan-desc { font-size: 0.8rem; font-weight: 300; color: rgba(255,255,255,0.4); margin-bottom: 1.8rem; line-height: 1.6; }
+    .plan-price { font-size: 1.5rem; font-weight: 600; color: var(--menta); letter-spacing: -0.02em; }
+    .plan-price-note { font-size: 0.68rem; font-weight: 300; color: rgba(255,255,255,0.3); margin-bottom: 1.8rem; margin-top: 0.1rem; }
+    .plan-divider { height: 1px; background: rgba(255,255,255,0.07); margin-bottom: 1.5rem; }
+    .plan-features { list-style: none; margin-bottom: 2rem; }
+    .plan-features li { font-size: 0.82rem; font-weight: 300; color: rgba(255,255,255,0.6); padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; gap: 0.6rem; }
+    .plan-features li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--verde); flex-shrink: 0; }
+    .plan.featured .plan-features li { color: rgba(255,255,255,0.85); }
+    .plan-cta { width: 100%; font-family: var(--font); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.85rem; cursor: pointer; border: 1px solid rgba(55,112,81,0.4); background: transparent; color: var(--menta); border-radius: 4px; transition: all 0.2s; }
+    .plan-cta:hover { background: var(--verde); border-color: var(--verde); color: var(--blanco); }
+    .plan.featured .plan-cta { background: var(--blanco); color: var(--verde-dark); border-color: var(--blanco); }
+    .plan.featured .plan-cta:hover { background: var(--menta); }
+    .addons { padding-top: 2rem; margin-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.07); }
+    .addons-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 1rem; display: block; }
+    .addons-row { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .addon { display: flex; align-items: baseline; gap: 0.7rem; }
+    .addon-name { font-size: 0.82rem; font-weight: 300; color: rgba(255,255,255,0.5); }
+    .addon-price { font-size: 0.82rem; font-weight: 600; color: var(--menta); }
+
+    .garantia-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+    .garantia-tag { display: inline-block; background: var(--rosa); color: var(--blanco); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .garantia-title { font-size: 1.5rem; font-weight: 600; color: var(--ink); margin-bottom: 0.8rem; line-height: 1.3; }
+    .garantia-body { font-size: 0.9rem; font-weight: 300; line-height: 1.7; color: var(--gris); }
+
+    .faq-item { border-bottom: 1px solid var(--gris-light); }
+    .faq-q { width: 100%; background: none; border: none; text-align: left; padding: 1.3rem 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: var(--font); font-size: 0.9rem; font-weight: 400; color: var(--ink); gap: 1rem; }
+    .faq-icon { width: 18px; height: 18px; flex-shrink: 0; position: relative; }
+    .faq-icon::before, .faq-icon::after { content: ''; position: absolute; background: var(--verde); transition: transform 0.25s, opacity 0.25s; }
+    .faq-icon::before { width: 14px; height: 1.5px; top: 50%; left: 2px; transform: translateY(-50%); }
+    .faq-icon::after { width: 1.5px; height: 14px; left: 50%; top: 2px; transform: translateX(-50%); }
+    .faq-item.open .faq-icon::after { opacity: 0; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-item.open .faq-a { max-height: 400px; }
+    .faq-a p { font-size: 0.87rem; font-weight: 300; line-height: 1.75; color: var(--gris); padding-bottom: 1.3rem; }
+
+    .final-inner { text-align: center; max-width: 640px; margin: 0 auto; }
+    .final-eyebrow { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(214,245,219,0.65); margin-bottom: 1.5rem; display: block; }
+    .final-title { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300; color: var(--blanco); line-height: 1.1; margin-bottom: 1.2rem; letter-spacing: -0.02em; }
+    .final-title strong { font-weight: 700; }
+    .final-sub { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.6); margin-bottom: 2.5rem; line-height: 1.7; }
+    .btn-final { font-family: var(--font); font-size: 0.85rem; font-weight: 700; background: var(--blanco); color: var(--verde-dark); border: none; padding: 1rem 2.5rem; cursor: pointer; border-radius: 4px; transition: background 0.2s; text-decoration: none; display: inline-block; }
+    .btn-final:hover { background: var(--menta); }
+    .final-note { font-size: 0.68rem; font-weight: 300; color: rgba(255,255,255,0.35); margin-top: 1.2rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    footer { background: #111a13; padding: 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-size: 1rem; font-weight: 600; color: var(--verde); }
+    .footer-logo span { color: var(--rosa); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.75rem; font-weight: 300; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--menta); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 2.5rem 1.2rem; min-height: auto; }
+      .hero-visual { height: 260px; }
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+      .section { padding: 4rem 1.2rem; }
+      .problem-grid, .steps-grid, .about-grid, .plans-grid, .diff-grid { grid-template-columns: 1fr; }
+      .day-grid { grid-template-columns: 1fr; }
+      .day-mid { display: none; }
+      .team-grid { grid-template-columns: 1fr; }
+      .about-visual { grid-template-rows: 200px 120px; }
+      .inner-lg { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Euge <span>&</span> Vicky</div>
+  <ul class="nav-links">
+    <li><a href="#servicio">El servicio</a></li>
+    <li><a href="#nosotras">Nosotras</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+  </ul>
+  <button class="nav-cta" id="nav-cta">Agendar entrevista</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div>
+    <span class="hero-tag" id="h-tag"></span>
+    <h1 class="hero-title">
+      <span id="h-t1"></span>
+      <strong id="h-t2"></strong>
+      <em id="h-t3"></em>
+    </h1>
+    <p class="hero-sub" id="h-sub"></p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary" id="h-cta1"></a>
+      <a href="#planes" class="btn-ghost" id="h-cta2"></a>
+    </div>
+  </div>
+  <div style="position:relative;">
+    <div class="hero-visual">
+      <div class="hero-visual-deco"></div>
+      <span class="hero-visual-label">Foto: heladera organizada y etiquetada</span>
+      <p class="hero-visual-text">Una heladera <strong>perfectamente organizada</strong>,<br>con etiquetas, fechas y orden.</p>
+    </div>
+    <div class="hero-badge" style="position:absolute; top:1rem; left:-0.5rem; z-index:2;">
+      <p>100% personalizado</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Personalizado</span></div>
+  <div class="stat-item"><span class="stat-num">2</span><span class="stat-label">Profesionales en tu casa</span></div>
+  <div class="stat-item"><span class="stat-num">0</span><span class="stat-label">Horas que vos cocinás</span></div>
+  <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Años de amistad y trabajo</span></div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="section" id="servicio">
+  <div class="inner">
+    <span class="eyebrow">¿Te suena familiar?</span>
+    <h2 class="section-title">Llegás a casa cansada.<br><em>Lo último que querés es cocinar.</em></h2>
+    <div class="problem-grid">
+      <div class="problem-cell"><span class="p-tag">→ El tiempo</span><p>Trabajás muchas horas. Cuando llegás a casa, no tenés energía para cocinar algo saludable. Terminás pidiendo delivery o comiendo cualquier cosa.</p></div>
+      <div class="problem-cell"><span class="p-tag">→ La organización</span><p>La heladera tiene ingredientes sueltos y cosas vencidas. El freezer es un misterio. La lista de compras nunca está completa.</p></div>
+      <div class="problem-cell"><span class="p-tag">→ Los objetivos</span><p>Querés bajar de peso, ganar músculo, o comer mejor. Pero entre el trabajo y la familia, la alimentación siempre queda en segundo plano.</p></div>
+      <div class="problem-cell"><span class="p-tag">→ El círculo</span><p>Sabés lo que tenés que comer. El problema no es el conocimiento: es el tiempo y la organización. Y eso genera un ciclo difícil de romper.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORMACIÓN -->
+<section class="section bg-ink">
+  <div class="inner">
+    <span class="eyebrow-light">Con Euge y Vicky</span>
+    <h2 class="section-title light">Así cambia <strong>tu semana.</strong></h2>
+    <div class="day-grid">
+      <div>
+        <div class="day-header">Sin el servicio</div>
+        <div class="day-item"><div class="d-dot"></div><p>Lunes 20hs: llegás cansada, no hay nada listo. Pedís delivery.</p></div>
+        <div class="day-item"><div class="d-dot"></div><p>Martes: sobras o pasta porque es lo más rápido.</p></div>
+        <div class="day-item"><div class="d-dot"></div><p>Miércoles: "mañana arranco". Mientras, snacks procesados.</p></div>
+        <div class="day-item"><div class="d-dot"></div><p>Fin de semana: horas cocinando. Sin descansar.</p></div>
+      </div>
+      <div class="day-mid">
+        <div class="arrow-btn"><svg viewBox="0 0 14 14"><path d="M2 7h10M7 3l4 4-4 4"/></svg></div>
+      </div>
+      <div>
+        <div class="day-header after">Con Euge y Vicky</div>
+        <div class="day-item after-item"><div class="d-dot g"></div><p>Lunes 20hs: todo etiquetado. Calentás y listo. 8 minutos.</p></div>
+        <div class="day-item after-item"><div class="d-dot g"></div><p>Martes: el desayuno ya está. El almuerzo también.</p></div>
+        <div class="day-item after-item"><div class="d-dot g"></div><p>Miércoles: menú diseñado para tus objetivos. Sin culpa.</p></div>
+        <div class="day-item after-item"><div class="d-dot g"></div><p>Fin de semana: descansás. Tu cocina está impecable.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTRAS -->
+<section class="section bg-crema" id="nosotras">
+  <div class="inner-lg">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">Quiénes somos</span>
+        <h2 class="section-title" id="a-titulo"></h2>
+        <p style="font-size:0.95rem; font-weight:300; line-height:1.75; color:var(--gris); margin-bottom:1.5rem;" id="a-cuerpo"></p>
+        <div class="team-grid">
+          <div class="team-card">
+            <p class="t-name" id="a-euge-nombre"></p>
+            <span class="t-rol" id="a-euge-rol"></span>
+            <p class="t-bio" id="a-euge-bio"></p>
+          </div>
+          <div class="team-card">
+            <p class="t-name" id="a-vicky-nombre"></p>
+            <span class="t-rol" id="a-vicky-rol"></span>
+            <p class="t-bio" id="a-vicky-bio"></p>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="av-card av-bg1"><span class="av-label">Foto: cocinando juntas</span></div>
+        <div class="av-card av-bg2"><span class="av-label">Foto: etiquetado y organización</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section">
+  <div class="inner">
+    <span class="eyebrow-verde">Cómo funciona</span>
+    <h2 class="section-title">Simple para vos.<br><strong>Muy pensado por nosotras.</strong></h2>
+    <div class="steps-grid">
+      <div class="step"><div class="step-num">01</div><span class="step-badge">Meet · 60 min</span><h3 class="step-title">Entrevista gastronómico-nutricional</h3><p class="step-body">Evaluamos tus objetivos, antecedentes clínicos, intolerancias y preferencias. Relevamos tu cocina completa: heladera, freezer, utensilios, electrodomésticos.</p></div>
+      <div class="step"><div class="step-num">02</div><span class="step-badge">Planificación</span><h3 class="step-title">Diseñamos tu menú</h3><p class="step-body">Armamos el menú semanal o mensual, la lista de compras detallada y el sistema de conservación. Todo antes de llegar a tu casa.</p></div>
+      <div class="step"><div class="step-num">03</div><span class="step-badge">Día de visita</span><h3 class="step-title">Cocinamos en tu casa</h3><p class="step-body">Llegamos con todo. Cocinamos, organizamos heladera y freezer, etiquetamos cada envase con nombre, fecha y modo de calentado. Dejamos la cocina impecable.</p></div>
+      <div class="step"><div class="step-num">04</div><span class="step-badge">Continuo</span><h3 class="step-title">Seguimiento y ajuste</h3><p class="step-body">El plan evoluciona con vos. Monitoreamos tu progreso y ajustamos el menú. Tus objetivos cambian, tu servicio también.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIALES -->
+<section class="section bg-menta">
+  <div class="inner">
+    <span class="eyebrow-verde">Por qué elegir este servicio</span>
+    <h2 class="section-title">Lo que nadie más <strong>te ofrece.</strong></h2>
+    <div class="diff-grid">
+      <div class="diff-item"><div class="diff-line"></div><h4>Chef + nutricionista juntas</h4><p>No es una ni la otra. Es la combinación real de las dos disciplinas trabajando al mismo tiempo.</p></div>
+      <div class="diff-item"><div class="diff-line"></div><h4>Cocinamos en tu domicilio</h4><p>Sin cocina industrial ni viandas. Tu comida se prepara en tu cocina, con tus utensilios.</p></div>
+      <div class="diff-item"><div class="diff-line"></div><h4>100% personalizado</h4><p>Cada menú se diseña desde cero para vos. Ningún plan se repite entre clientes ni meses.</p></div>
+      <div class="diff-item"><div class="diff-line"></div><h4>Organización total</h4><p>Heladera, freezer y alacena organizados. Etiquetamos todo con fecha, descripción y calentado.</p></div>
+      <div class="diff-item"><div class="diff-line"></div><h4>Comida con sabor real</h4><p>La diferencia entre cumplir un plan y sostenerlo es que la comida sea rica. Euge se encarga.</p></div>
+      <div class="diff-item"><div class="diff-line"></div><h4>Evolución real</h4><p>Seguimiento, ajuste de plan y antropometría optativa. El servicio crece con vos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="section bg-ink" id="planes">
+  <div class="inner-lg">
+    <span class="eyebrow-light">Nuestros planes</span>
+    <h2 class="section-title light">Elegí el nivel que se <strong>adapta a tu ritmo.</strong></h2>
+    <p style="font-size:0.9rem; font-weight:300; color:rgba(255,255,255,0.45); margin-bottom:0.5rem; max-width:50ch;">Todos incluyen entrevista inicial, menú personalizado, organización y etiquetado.</p>
+    <div class="plans-grid" id="planes-grid"></div>
+    <div class="addons">
+      <span class="addons-label">Servicios adicionales</span>
+      <div class="addons-row">
+        <div class="addon"><span class="addon-name">Antropometría a domicilio</span><span class="addon-price">$70.000</span></div>
+        <div class="addon"><span class="addon-name">Persona adicional</span><span class="addon-price">$200.000</span></div>
+        <div class="addon"><span class="addon-name">Servicio de compras</span><span class="addon-price">$70.000 + alimentos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTÍA -->
+<section class="section bg-rosa">
+  <div class="garantia-inner">
+    <span class="garantia-tag">Nuestra promesa</span>
+    <h2 class="garantia-title">Si algo no te convence, lo ajustamos hasta que funcione.</h2>
+    <p class="garantia-body">El servicio está diseñado para adaptarse a vos, no al revés. Si alguna preparación no te gustó, si querés cambiar algo del menú, si tus objetivos cambian — lo modificamos. Sin vueltas.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="inner-sm">
+    <span class="eyebrow">Preguntas frecuentes</span>
+    <h2 class="section-title" style="margin-bottom:2.5rem;">Todo lo que necesitás<br><strong>saber antes de empezar.</strong></h2>
+    <div id="faq-container"></div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section bg-verde" id="contacto">
+  <div class="final-inner">
+    <span class="final-eyebrow">El primer paso es una conversación</span>
+    <h2 class="final-title" id="f-titulo"></h2>
+    <p class="final-sub" id="f-sub"></p>
+    <a class="btn-final" id="f-cta" href="#"></a>
+    <p class="final-note" id="f-nota"></p>
+    <div style="margin-top:2rem; display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap;">
+      <a id="f-wa" href="#" style="font-size:0.8rem; font-weight:500; color:rgba(255,255,255,0.6); text-decoration:none;">WhatsApp</a>
+      <a id="f-ig" href="#" style="font-size:0.8rem; font-weight:500; color:rgba(255,255,255,0.6); text-decoration:none;">Instagram</a>
+      <a id="f-em" href="#" style="font-size:0.8rem; font-weight:500; color:rgba(255,255,255,0.6); text-decoration:none;">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Euge <span>&</span> Vicky</div>
+  <div class="footer-links">
+    <a id="foot-wa" href="#">WhatsApp</a>
+    <a id="foot-ig" href="#">Instagram</a>
+    <a id="foot-em" href="#">Email</a>
+    <a href="/admin/" style="color:rgba(55,112,81,0.5);">Editar sitio</a>
+  </div>
+</footer>
+
+<script>
+async function load(path) {
+  const r = await fetch(path);
+  return r.json();
+}
+
+function set(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+function renderPlanes(data) {
+  const planKeys = ['esencial', 'equilibrio', 'completo'];
+  const featured = 'equilibrio';
+  const grid = document.getElementById('planes-grid');
+  grid.innerHTML = planKeys.map(k => {
+    const p = data[k];
+    const isFeat = k === featured;
+    return `
+      <div class="plan${isFeat ? ' featured' : ''}">
+        ${isFeat ? '<span class="plan-badge">El más elegido</span>' : ''}
+        <p class="plan-name">${p.nombre}</p>
+        <p class="plan-desc">${p.desc}</p>
+        <div class="plan-price">$${p.precio}</div>
+        <p class="plan-price-note">+ IVA · por mes</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          ${p.features.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+        <button class="plan-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Quiero este plan</button>
+      </div>`;
+  }).join('');
+}
+
+function renderFaq(data) {
+  const c = document.getElementById('faq-container');
+  c.innerHTML = data.items.map((item, i) => `
+    <div class="faq-item${i === 0 ? ' open' : ''}">
+      <button class="faq-q" onclick="toggleFaq(this)">${item.pregunta}<div class="faq-icon"></div></button>
+      <div class="faq-a"><p>${item.respuesta}</p></div>
+    </div>`).join('');
+}
+
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+async function init() {
+  const [hero, nosotras, planes, faq, contacto] = await Promise.all([
+    load('/data/hero.json'),
+    load('/data/nosotras.json'),
+    load('/data/planes.json'),
+    load('/data/faq.json'),
+    load('/data/contacto.json')
+  ]);
+
+  set('h-tag', hero.tag);
+  set('h-t1', hero.titulo1);
+  set('h-t2', hero.titulo2);
+  set('h-t3', hero.titulo3);
+  set('h-sub', hero.subtitulo);
+  set('h-cta1', hero.cta1);
+  set('h-cta2', hero.cta2);
+
+  set('a-titulo', nosotras.titulo);
+  set('a-cuerpo', nosotras.cuerpo);
+  set('a-euge-nombre', nosotras.euge.nombre);
+  set('a-euge-rol', nosotras.euge.rol);
+  set('a-euge-bio', nosotras.euge.bio);
+  set('a-vicky-nombre', nosotras.vicky.nombre);
+  set('a-vicky-rol', nosotras.vicky.rol);
+  set('a-vicky-bio', nosotras.vicky.bio);
+
+  renderPlanes(planes);
+  renderFaq(faq);
+
+  set('f-titulo', contacto.titulo);
+  set('f-sub', contacto.subtitulo);
+  set('f-nota', contacto.nota);
+  document.getElementById('f-cta').textContent = contacto.cta;
+  document.getElementById('f-cta').href = contacto.whatsapp;
+  document.getElementById('nav-cta').onclick = () => window.open(contacto.whatsapp, '_blank');
+  document.getElementById('f-wa').href = contacto.whatsapp;
+  document.getElementById('f-ig').href = `https://instagram.com/${contacto.instagram.replace('@','')}`;
+  document.getElementById('f-em').href = `mailto:${contacto.email}`;
+  document.getElementById('foot-wa').href = contacto.whatsapp;
+  document.getElementById('foot-ig').href = `https://instagram.com/${contacto.instagram.replace('@','')}`;
+  document.getElementById('foot-em').href = `mailto:${contacto.email}`;
+  set('f-wa', contacto.whatsapp.includes('wa.me') ? 'WhatsApp' : 'WhatsApp');
+  set('f-ig', contacto.instagram);
+  set('f-em', contacto.email);
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "esencial": {
+    "nombre": "Esencial",
+    "desc": "Para empezar a organizarte y tener una semana de comidas listas sin esfuerzo.",
+    "precio": "400.000",
+    "features": ["Entrevista inicial", "Menú personalizado", "1 visita mensual", "20 almuerzos o cenas", "Lista de compras", "Organización y etiquetado", "Seguimiento mensual"]
+  },
+  "equilibrio": {
+    "nombre": "Equilibrio",
+    "desc": "Para comer bien toda la semana con una frecuencia que encaja en cualquier rutina.",
+    "precio": "700.000",
+    "features": ["Entrevista inicial", "Menú personalizado", "2 visitas mensuales", "Almuerzos y cenas", "Lista de compras", "Organización y etiquetado", "Seguimiento quincenal"]
+  },
+  "completo": {
+    "nombre": "Completo",
+    "desc": "La experiencia total. Toda la semana cubierta, de desayuno a cena.",
+    "precio": "1.200.000",
+    "features": ["Entrevista inicial", "Menú personalizado", "1 visita semanal (4/mes)", "Desayunos, almuerzos, meriendas y cenas", "Organización total", "Etiquetado y conservación", "Seguimiento semanal"]
+  }
+}
